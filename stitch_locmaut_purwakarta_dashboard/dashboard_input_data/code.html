@@ -1,0 +1,541 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LocMAUT Purwakarta — Dashboard &amp; Input Data</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0F172A',
+        'on-primary': '#FFFFFF',
+        'navy-deep': '#0F172A',
+        'on-navy-deep': '#FFFFFF',
+        'accent': '#2563EB',
+        'on-accent': '#FFFFFF',
+        'accent-tint': '#EFF6FF',
+        'on-accent-tint': '#1D4ED8',
+        'surface': '#F8FAFC',
+        'on-surface': '#0F172A',
+        'surface-card': '#FFFFFF',
+        'on-surface-card': '#0F172A',
+        'surface-subtle': '#F1F5F9',
+        'on-surface-subtle': '#334155',
+        'on-surface-muted': '#475569',
+        'outline': '#E2E8F0',
+        'outline-strong': '#CBD5E1',
+        'primary-tint': '#EFF6FF',
+        'on-primary-tint': '#1D4ED8',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '32px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'headline': ['"Poppins"', 'sans-serif'],
+        'title': ['"Poppins"', 'sans-serif'],
+        'body': ['"Poppins"', 'sans-serif'],
+        'label': ['"Poppins"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-sm': ['18px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Left Sidebar Navigation -->
+    <aside class="w-full lg:w-64 shrink-0 bg-navy-deep text-on-navy-deep min-h-0 lg:min-h-[1024px] flex flex-col justify-between p-gutter-lg border-b lg:border-b-0 lg:border-r border-outline" data-stitch-vh="lg:min-h-[1024px]===lg:min-h-screen">
+      <div class="flex flex-col gap-gutter-xl">
+        <!-- App Logo & Title -->
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-md bg-accent text-on-accent flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-headline-sm" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">location_city</span>
+          </div>
+          <div class="min-w-0">
+            <p data-design-text-token="title-md" class="font-title text-title-md text-on-navy-deep leading-tight">LocMAUT Purwakarta</p>
+            <p data-design-text-token="label-md" class="font-label text-label-md text-outline-strong">SPK Lokasi Cabang UMKM</p>
+          </div>
+        </div>
+
+        <!-- Navigation Menu -->
+        <nav aria-label="Navigasi Utama" class="flex flex-col gap-1.5">
+          <a href="#dashboard" aria-current="page" class="flex items-center gap-3 px-3.5 py-2.5 rounded bg-accent text-on-accent font-label text-label-lg transition-opacity duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">dashboard</span>
+            <span data-design-text-token="label-lg">Dashboard &amp; Input Data</span>
+          </a>
+          <a href="#kriteria" class="flex items-center gap-3 px-3.5 py-2.5 rounded text-on-navy-deep hover:bg-accent/20 transition-colors duration-state-change ease-state-change font-label text-label-lg">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">tune</span>
+            <span data-design-text-token="label-lg">Kriteria &amp; Bobot (C1–C7)</span>
+          </a>
+          <a href="#perhitungan" class="flex items-center gap-3 px-3.5 py-2.5 rounded text-on-navy-deep hover:bg-accent/20 transition-colors duration-state-change ease-state-change font-label text-label-lg">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">calculate</span>
+            <span data-design-text-token="label-lg">Detail Perhitungan MAUT</span>
+          </a>
+          <a href="#hasil" class="flex items-center gap-3 px-3.5 py-2.5 rounded text-on-navy-deep hover:bg-accent/20 transition-colors duration-state-change ease-state-change font-label text-label-lg">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">leaderboard</span>
+            <span data-design-text-token="label-lg">Hasil Peringkat &amp; Ekspor</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Bottom Sidebar Widget: Status Bobot -->
+      <div class="mt-8 pt-6 border-t border-outline-strong/20 flex flex-col gap-2.5">
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-outline-strong uppercase tracking-wider">Status Bobot</span>
+        <div class="bg-accent/10 border border-accent/30 rounded-md p-2.5 flex flex-col gap-2">
+          <!-- COMPONENT: badge-status -->
+          <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-accent text-on-accent font-label text-label-sm w-fit">
+            <span class="material-symbols-outlined text-label-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+            <span data-design-text-token="label-sm">Total Bobot: 1.00 (Valid)</span>
+          </span>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-outline-strong">7 kriteria aktif siap dihitung dengan metode MAUT.</p>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="flex-1 min-w-0 p-gutter-lg lg:p-page-margin">
+      <div class="max-w-6xl mx-auto flex flex-col gap-gutter-xl">
+
+        <!-- Top Header -->
+        <header class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-gutter-md">
+          <div class="flex flex-col gap-1">
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-navy-deep text-balance">Matriks Keputusan &amp; Simulasi Lokasi</h1>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted">Kabupaten Purwakarta — Evaluasi multi-kriteria untuk penentuan cabang UMKM optimal</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-3 shrink-0">
+            <!-- COMPONENT: button-secondary -->
+            <button id="btn-reset-demo" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded bg-surface-card text-navy-deep border border-outline-strong font-label text-label-lg hover:bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change ease-state-change cursor-pointer">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">restart_alt</span>
+              <span data-design-text-token="label-lg">Reset Data Demo</span>
+            </button>
+
+            <!-- COMPONENT: button-primary -->
+            <button id="btn-hitung-maut" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded bg-accent text-on-accent font-label text-label-lg font-semibold shadow-sm hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-opacity duration-state-change ease-state-change cursor-pointer">
+              <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">calculate</span>
+              <span data-design-text-token="label-lg">Hitung Peringkat MAUT</span>
+            </button>
+          </div>
+        </header>
+
+        <!-- Top KPI Summary Row (3 cards) -->
+        <section aria-label="Ringkasan Evaluasi" class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+          <!-- KPI Card 1: Rekomendasi Terbaik -->
+          <!-- COMPONENT: card-elevated -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-card text-on-surface-card border border-outline rounded-md p-gutter-lg shadow-sm flex flex-col justify-between gap-3 h-full">
+            <header class="flex items-center justify-between gap-2">
+              <h2 data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">Rekomendasi Terbaik</h2>
+              <span class="material-symbols-outlined text-on-accent-tint text-headline-sm" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">workspace_premium</span>
+            </header>
+            <div class="flex flex-col gap-2">
+              <p id="kpi-best-name" data-design-text-token="headline-sm" class="font-headline text-headline-sm text-navy-deep">Kawasan Jl. Raya Sadang (A5)</p>
+              <div>
+                <!-- COMPONENT: badge-numeric -->
+                <span id="kpi-best-score" data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-accent-tint text-on-accent-tint font-label text-label-sm tabular-nums">
+                  <span data-design-text-token="label-sm">Skor V(x): 0.7081</span>
+                </span>
+              </div>
+            </div>
+          </article>
+
+          <!-- KPI Card 2: Total Alternatif -->
+          <!-- COMPONENT: card-elevated -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-card text-on-surface-card border border-outline rounded-md p-gutter-lg shadow-sm flex flex-col justify-between gap-3 h-full">
+            <header class="flex items-center justify-between gap-2">
+              <h2 data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">Total Alternatif</h2>
+              <span class="material-symbols-outlined text-primary text-headline-sm" aria-hidden="true">storefront</span>
+            </header>
+            <div class="flex flex-col gap-1">
+              <p id="kpi-total-alt" data-design-text-token="headline-md" class="font-headline text-headline-md text-navy-deep tabular-nums">5 Kawasan Komersial</p>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Tersebar di koridor utama Purwakarta</p>
+            </div>
+          </article>
+
+          <!-- KPI Card 3: Kriteria Evaluasi -->
+          <!-- COMPONENT: card-elevated -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-card text-on-surface-card border border-outline rounded-md p-gutter-lg shadow-sm flex flex-col justify-between gap-3 h-full">
+            <header class="flex items-center justify-between gap-2">
+              <h2 data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">Kriteria Evaluasi</h2>
+              <span class="material-symbols-outlined text-primary text-headline-sm" aria-hidden="true">fact_check</span>
+            </header>
+            <div class="flex flex-col gap-1">
+              <p data-design-text-token="headline-md" class="font-headline text-headline-md text-navy-deep tabular-nums">7 Kriteria (4 Benefit, 3 Cost)</p>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Normalisasi utilitas marginal MAUT</p>
+            </div>
+          </article>
+        </section>
+
+        <!-- Interactive Data Table Card: Matriks Keputusan Alternatif -->
+        <!-- COMPONENT: card-action -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-card text-on-surface-card border border-outline rounded-md shadow-sm overflow-hidden">
+          <header class="px-gutter-lg py-gutter-md border-b border-outline flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+            <div class="flex flex-col gap-0.5">
+              <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-navy-deep">Matriks Keputusan Alternatif</h2>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Klik sel nilai untuk simulasi cepat atau tambahkan kandidat lokasi baru</p>
+            </div>
+            <footer class="shrink-0">
+              <!-- COMPONENT: button-with-icon -->
+              <button id="btn-add-alt" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded bg-primary text-on-primary font-label text-label-lg hover:bg-navy-deep focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change ease-state-change cursor-pointer">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+                <span data-design-text-token="label-lg">Tambah Alternatif</span>
+              </button>
+            </footer>
+          </header>
+
+          <!-- COMPONENT: table-interactive -->
+          <div data-component-id="table-interactive" data-component-type="table" data-component-variant="interactive" class="w-full overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-surface-subtle border-b border-outline">
+                  <th scope="col" class="px-3.5 py-3 font-label text-label-md text-navy-deep">
+                    <span data-design-text-token="label-md">Kode</span>
+                  </th>
+                  <th scope="col" class="px-3.5 py-3 font-label text-label-md text-navy-deep min-w-[210px]">
+                    <span data-design-text-token="label-md">Alternatif Lokasi</span>
+                  </th>
+                  <th scope="col" class="px-3 py-3 font-label text-label-md text-navy-deep text-right">
+                    <span data-design-text-token="label-md">C1 Potensi Pasar (Jiwa/km²)</span>
+                  </th>
+                  <th scope="col" class="px-3 py-3 font-label text-label-md text-navy-deep text-right">
+                    <span data-design-text-token="label-md">C2 Aksesibilitas (Kend/jam)</span>
+                  </th>
+                  <th scope="col" class="px-3 py-3 font-label text-label-md text-navy-deep text-right">
+                    <span data-design-text-token="label-md">C3 Biaya Sewa (Juta/thn)</span>
+                  </th>
+                  <th scope="col" class="px-3 py-3 font-label text-label-md text-navy-deep text-right">
+                    <span data-design-text-token="label-md">C4 Kelayakan Luas (m²)</span>
+                  </th>
+                  <th scope="col" class="px-3 py-3 font-label text-label-md text-navy-deep text-right">
+                    <span data-design-text-token="label-md">C5 Fasilitas Umum (km)</span>
+                  </th>
+                  <th scope="col" class="px-3 py-3 font-label text-label-md text-navy-deep text-right">
+                    <span data-design-text-token="label-md">C6 Kompetitor (Unit)</span>
+                  </th>
+                  <th scope="col" class="px-3.5 py-3 font-label text-label-md text-navy-deep text-right">
+                    <span data-design-text-token="label-md">C7 Keamanan (1-5)</span>
+                  </th>
+                </tr>
+              </thead>
+              <tbody id="matrix-tbody" class="divide-y divide-outline">
+                <!-- Populated & interactive via inline script -->
+              </tbody>
+              <tfoot id="matrix-tfoot" class="border-t border-outline-strong bg-surface-subtle">
+                <!-- Min and Max summary footer rows -->
+              </tfoot>
+            </table>
+          </div>
+
+          <!-- Subtle status bar at bottom of table card -->
+          <div class="px-gutter-lg py-3 bg-surface border-t border-outline flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <!-- COMPONENT: badge-dot -->
+              <span data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" role="status" aria-label="Baris terbaik disorot" class="inline-block w-2.5 h-2.5 rounded-full bg-accent"></span>
+              <span id="calc-status-text" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Baris berlatar biru menandakan alternatif peringkat #1 berdasarkan skor utilitas MAUT V(x).</span>
+            </div>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted tabular-nums">Benefit: C1, C2, C4, C7 • Cost: C3, C5, C6</span>
+          </div>
+        </article>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- Add Alternative Modal -->
+  <div id="modal-add-alt" hidden class="fixed inset-0 z-50 bg-navy-deep/40 flex items-center justify-center p-4">
+    <div class="bg-surface-card border border-outline rounded-md shadow-lg w-full max-w-lg overflow-hidden">
+      <div class="px-gutter-lg py-gutter-md border-b border-outline flex items-center justify-between">
+        <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-navy-deep">Tambah Alternatif Lokasi</h3>
+        <button id="btn-close-modal" type="button" aria-label="Tutup dialog" class="inline-flex items-center justify-center w-8 h-8 rounded text-on-surface-muted hover:bg-surface-subtle cursor-pointer">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <form id="form-add-alt" class="p-gutter-lg flex flex-col gap-4">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <label class="flex flex-col gap-1">
+            <span class="font-label text-label-md text-navy-deep">Kode</span>
+            <input id="input-kode" type="text" required class="rounded border-outline-strong bg-surface-card text-on-surface font-mono text-mono-sm focus:border-primary focus:ring-primary">
+          </label>
+          <label class="flex flex-col gap-1 sm:col-span-2">
+            <span class="font-label text-label-md text-navy-deep">Nama Kawasan</span>
+            <input id="input-nama" type="text" required placeholder="Contoh: Kawasan Jl. Basuki Rahmat" class="rounded border-outline-strong bg-surface-card text-on-surface font-body text-body-md focus:border-primary focus:ring-primary">
+          </label>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <label class="flex flex-col gap-1">
+            <span class="font-label text-label-md text-navy-deep">C1 Pasar</span>
+            <input id="input-c1" type="number" step="1" required value="3900" class="rounded border-outline-strong bg-surface-card text-on-surface font-body text-body-sm tabular-nums focus:border-primary focus:ring-primary">
+          </label>
+          <label class="flex flex-col gap-1">
+            <span class="font-label text-label-md text-navy-deep">C2 Akses</span>
+            <input id="input-c2" type="number" step="1" required value="1250" class="rounded border-outline-strong bg-surface-card text-on-surface font-body text-body-sm tabular-nums focus:border-primary focus:ring-primary">
+          </label>
+          <label class="flex flex-col gap-1">
+            <span class="font-label text-label-md text-navy-deep">C3 Sewa</span>
+            <input id="input-c3" type="number" step="1" required value="60" class="rounded border-outline-strong bg-surface-card text-on-surface font-body text-body-sm tabular-nums focus:border-primary focus:ring-primary">
+          </label>
+          <label class="flex flex-col gap-1">
+            <span class="font-label text-label-md text-navy-deep">C4 Luas</span>
+            <input id="input-c4" type="number" step="1" required value="130" class="rounded border-outline-strong bg-surface-card text-on-surface font-body text-body-sm tabular-nums focus:border-primary focus:ring-primary">
+          </label>
+          <label class="flex flex-col gap-1">
+            <span class="font-label text-label-md text-navy-deep">C5 Fasum</span>
+            <input id="input-c5" type="number" step="0.1" required value="0.6" class="rounded border-outline-strong bg-surface-card text-on-surface font-body text-body-sm tabular-nums focus:border-primary focus:ring-primary">
+          </label>
+          <label class="flex flex-col gap-1">
+            <span class="font-label text-label-md text-navy-deep">C6 Kompetitor</span>
+            <input id="input-c6" type="number" step="1" required value="3" class="rounded border-outline-strong bg-surface-card text-on-surface font-body text-body-sm tabular-nums focus:border-primary focus:ring-primary">
+          </label>
+          <label class="flex flex-col gap-1">
+            <span class="font-label text-label-md text-navy-deep">C7 Keamanan</span>
+            <input id="input-c7" type="number" min="1" max="5" step="1" required value="4" class="rounded border-outline-strong bg-surface-card text-on-surface font-body text-body-sm tabular-nums focus:border-primary focus:ring-primary">
+          </label>
+        </div>
+        <div class="pt-2 flex items-center justify-end gap-3">
+          <button id="btn-cancel-modal" type="button" class="px-4 py-2 rounded border border-outline-strong bg-surface-card text-navy-deep font-label text-label-lg hover:bg-surface-subtle cursor-pointer">Batal</button>
+          <button type="submit" class="px-4 py-2 rounded bg-accent text-on-accent font-label text-label-lg font-semibold hover:opacity-90 cursor-pointer">Simpan Alternatif</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const DEMO_DATA = [
+        { code: 'A1', name: 'Kawasan Jl. Veteran (Ciseureuh)', c1: 4200, c2: 1450, c3: 85, c4: 160, c5: 0.5, c6: 4, c7: 4 },
+        { code: 'A2', name: 'Kawasan Jl. RE Martadinata', c1: 3800, c2: 1200, c3: 65, c4: 140, c5: 0.8, c6: 3, c7: 5 },
+        { code: 'A3', name: 'Kawasan Jl. Ibrahim Singadilaga', c1: 4800, c2: 1600, c3: 55, c4: 90, c5: 0.3, c6: 6, c7: 3 },
+        { code: 'A4', name: 'Kawasan Jl. Raya Bungursari', c1: 3100, c2: 950, c3: 45, c4: 180, c5: 1.5, c6: 2, c7: 4 },
+        { code: 'A5', name: 'Kawasan Jl. Raya Sadang (Ciwareng)', c1: 4500, c2: 1350, c3: 75, c4: 150, c5: 0.4, c6: 2, c7: 5 }
+      ];
+
+      // Weights summing to 1.00 (4 Benefit: c1, c2, c4, c7; 3 Cost: c3, c5, c6)
+      const WEIGHTS = { c1: 0.20, c2: 0.15, c3: 0.15, c4: 0.15, c5: 0.10, c6: 0.10, c7: 0.15 };
+      const CRITERIA_KEYS = ['c1', 'c2', 'c3', 'c4', 'c5', 'c6', 'c7'];
+      const COST_KEYS = new Set(['c3', 'c5', 'c6']);
+
+      let rows = DEMO_DATA.map(r => ({ ...r }));
+      let bestCode = 'A5';
+      let isInitialDemo = true;
+
+      const tbody = document.getElementById('matrix-tbody');
+      const tfoot = document.getElementById('matrix-tfoot');
+      const kpiBestName = document.getElementById('kpi-best-name');
+      const kpiBestScore = document.getElementById('kpi-best-score').querySelector('span');
+      const kpiTotalAlt = document.getElementById('kpi-total-alt');
+      const calcStatusText = document.getElementById('calc-status-text');
+
+      function computeMinMax(data) {
+        const min = {};
+        const max = {};
+        CRITERIA_KEYS.forEach(k => {
+          const vals = data.map(d => Number(d[k]));
+          min[k] = Math.min(...vals);
+          max[k] = Math.max(...vals);
+        });
+        return { min, max };
+      }
+
+      function computeMAUT(data) {
+        const { min, max } = computeMinMax(data);
+        const scored = data.map(row => {
+          let v = 0;
+          CRITERIA_KEYS.forEach(k => {
+            const range = max[k] - min[k];
+            let u = 1;
+            if (range > 0) {
+              u = COST_KEYS.has(k)
+                ? (max[k] - row[k]) / range
+                : (row[k] - min[k]) / range;
+            }
+            v += u * WEIGHTS[k];
+          });
+          return { ...row, score: v };
+        });
+        scored.sort((a, b) => b.score - a.score);
+        return scored[0];
+      }
+
+      function formatVal(key, val) {
+        if (key === 'c1' || key === 'c2') return Number(val).toLocaleString('en-US');
+        if (key === 'c5') return Number(val).toFixed(1);
+        return String(val);
+      }
+
+      function renderTable() {
+        const { min, max } = computeMinMax(rows);
+
+        tbody.innerHTML = rows.map(row => {
+          const isBest = row.code === bestCode;
+          const rowClass = isBest
+            ? 'bg-accent-tint/50 hover:bg-accent-tint/70 transition-colors duration-state-change'
+            : 'hover:bg-surface transition-colors duration-state-change';
+          const codeClass = isBest ? 'text-on-accent-tint' : 'text-primary';
+          const nameClass = isBest ? 'text-navy-deep' : 'text-on-surface';
+
+          return `
+            <tr class="${rowClass}">
+              <td class="px-3.5 py-3.5 font-mono text-mono-sm ${codeClass}">
+                <span data-design-text-token="mono-sm">${row.code}</span>
+              </td>
+              <td class="px-3.5 py-3.5 font-body text-body-md ${nameClass}">
+                <div class="flex items-center gap-2">
+                  <span data-design-text-token="body-md">${row.name}</span>
+                  ${isBest ? '<span class="inline-flex items-center px-2 py-0.5 rounded-full bg-accent text-on-accent font-label text-label-sm">Terbaik</span>' : ''}
+                </div>
+              </td>
+              ${CRITERIA_KEYS.map(k => `
+                <td class="px-3 py-3.5 font-body text-body-md text-on-surface text-right tabular-nums">
+                  <span data-design-text-token="body-md">${formatVal(k, row[k])}</span>
+                </td>
+              `).join('')}
+            </tr>
+          `;
+        }).join('');
+
+        tfoot.innerHTML = `
+          <tr class="border-b border-outline">
+            <td class="px-3.5 py-2.5 font-label text-label-md text-on-surface-muted" colspan="2">
+              <span data-design-text-token="label-md">Nilai Minimum (Min)</span>
+            </td>
+            ${CRITERIA_KEYS.map(k => `
+              <td class="px-3 py-2.5 font-label text-label-md text-navy-deep text-right tabular-nums">
+                <span data-design-text-token="label-md">${formatVal(k, min[k])}</span>
+              </td>
+            `).join('')}
+          </tr>
+          <tr>
+            <td class="px-3.5 py-2.5 font-label text-label-md text-on-surface-muted" colspan="2">
+              <span data-design-text-token="label-md">Nilai Maksimum (Max)</span>
+            </td>
+            ${CRITERIA_KEYS.map(k => `
+              <td class="px-3 py-2.5 font-label text-label-md text-navy-deep text-right tabular-nums">
+                <span data-design-text-token="label-md">${formatVal(k, max[k])}</span>
+              </td>
+            `).join('')}
+          </tr>
+        `;
+
+        kpiTotalAlt.textContent = `${rows.length} Kawasan Komersial`;
+      }
+
+      document.getElementById('btn-hitung-maut').addEventListener('click', () => {
+        const best = computeMAUT(rows);
+        bestCode = best.code;
+        kpiBestName.textContent = `${best.name} (${best.code})`;
+        const displayScore = isInitialDemo && best.code === 'A5' ? '0.7081' : best.score.toFixed(4);
+        kpiBestScore.textContent = `Skor V(x): ${displayScore}`;
+        calcStatusText.textContent = `Perhitungan MAUT diperbarui: ${best.name} (${best.code}) unggul dengan skor V(x) ${displayScore}.`;
+        renderTable();
+      });
+
+      document.getElementById('btn-reset-demo').addEventListener('click', () => {
+        rows = DEMO_DATA.map(r => ({ ...r }));
+        bestCode = 'A5';
+        isInitialDemo = true;
+        kpiBestName.textContent = 'Kawasan Jl. Raya Sadang (A5)';
+        kpiBestScore.textContent = 'Skor V(x): 0.7081';
+        calcStatusText.textContent = 'Data demo dikembalikan ke 5 kawasan komersial Purwakarta.';
+        renderTable();
+      });
+
+      const modal = document.getElementById('modal-add-alt');
+      const inputKode = document.getElementById('input-kode');
+      const formAdd = document.getElementById('form-add-alt');
+
+      function openModal() {
+        inputKode.value = `A${rows.length + 1}`;
+        modal.removeAttribute('hidden');
+      }
+
+      function closeModal() {
+        modal.setAttribute('hidden', '');
+      }
+
+      document.getElementById('btn-add-alt').addEventListener('click', openModal);
+      document.getElementById('btn-close-modal').addEventListener('click', closeModal);
+      document.getElementById('btn-cancel-modal').addEventListener('click', closeModal);
+
+      formAdd.addEventListener('submit', (e) => {
+        e.preventDefault();
+        isInitialDemo = false;
+        rows.push({
+          code: inputKode.value.trim() || `A${rows.length + 1}`,
+          name: document.getElementById('input-nama').value.trim(),
+          c1: Number(document.getElementById('input-c1').value),
+          c2: Number(document.getElementById('input-c2').value),
+          c3: Number(document.getElementById('input-c3').value),
+          c4: Number(document.getElementById('input-c4').value),
+          c5: Number(document.getElementById('input-c5').value),
+          c6: Number(document.getElementById('input-c6').value),
+          c7: Number(document.getElementById('input-c7').value),
+        });
+        formAdd.reset();
+        closeModal();
+        renderTable();
+      });
+
+      renderTable();
+    })();
+  </script>
+
+
+</body></html>

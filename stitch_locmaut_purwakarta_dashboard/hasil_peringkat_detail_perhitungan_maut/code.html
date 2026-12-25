@@ -1,0 +1,589 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LocMAUT Purwakarta — Hasil Peringkat &amp; Detail Perhitungan MAUT</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0F172A',
+        'on-primary': '#FFFFFF',
+        'navy-deep': '#0F172A',
+        'on-navy-deep': '#FFFFFF',
+        'accent': '#2563EB',
+        'on-accent': '#FFFFFF',
+        'accent-tint': '#EFF6FF',
+        'on-accent-tint': '#1D4ED8',
+        'surface': '#F8FAFC',
+        'on-surface': '#0F172A',
+        'surface-card': '#FFFFFF',
+        'on-surface-card': '#0F172A',
+        'surface-subtle': '#F1F5F9',
+        'on-surface-subtle': '#334155',
+        'on-surface-muted': '#475569',
+        'outline': '#E2E8F0',
+        'outline-strong': '#CBD5E1',
+        'primary-tint': '#EFF6FF',
+        'on-primary-tint': '#1D4ED8',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '32px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'headline': ['"Poppins"', 'sans-serif'],
+        'title': ['"Poppins"', 'sans-serif'],
+        'body': ['"Poppins"', 'sans-serif'],
+        'label': ['"Poppins"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-sm': ['18px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Left Sidebar Navigation (verbatim shell, active item 4) -->
+    <aside class="w-full lg:w-64 shrink-0 bg-navy-deep text-on-navy-deep min-h-0 lg:min-h-[1024px] flex flex-col justify-between p-gutter-lg border-b lg:border-b-0 lg:border-r border-outline" data-stitch-vh="lg:min-h-[1024px]===lg:min-h-screen">
+      <div class="flex flex-col gap-gutter-xl">
+        <!-- App Logo & Title -->
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-md bg-accent text-on-accent flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-headline-sm" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">location_city</span>
+          </div>
+          <div class="min-w-0">
+            <p data-design-text-token="title-md" class="font-title text-title-md text-on-navy-deep leading-tight">LocMAUT Purwakarta</p>
+            <p data-design-text-token="label-md" class="font-label text-label-md text-outline-strong">SPK Lokasi Cabang UMKM</p>
+          </div>
+        </div>
+
+        <!-- Navigation Menu -->
+        <nav aria-label="Navigasi Utama" class="flex flex-col gap-1.5">
+          <a href="../dashboard-input-data/DashboardInputData.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded text-on-navy-deep hover:bg-accent/20 transition-colors duration-state-change ease-state-change font-label text-label-lg">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">dashboard</span>
+            <span data-design-text-token="label-lg">Dashboard &amp; Input Data</span>
+          </a>
+          <a href="#kriteria" class="flex items-center gap-3 px-3.5 py-2.5 rounded text-on-navy-deep hover:bg-accent/20 transition-colors duration-state-change ease-state-change font-label text-label-lg">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">tune</span>
+            <span data-design-text-token="label-lg">Kriteria &amp; Bobot (C1–C7)</span>
+          </a>
+          <a href="#perhitungan" class="flex items-center gap-3 px-3.5 py-2.5 rounded text-on-navy-deep hover:bg-accent/20 transition-colors duration-state-change ease-state-change font-label text-label-lg">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">calculate</span>
+            <span data-design-text-token="label-lg">Detail Perhitungan MAUT</span>
+          </a>
+          <a href="#hasil" aria-current="page" class="flex items-center gap-3 px-3.5 py-2.5 rounded bg-accent text-on-accent font-label text-label-lg transition-opacity duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">leaderboard</span>
+            <span data-design-text-token="label-lg">Hasil Peringkat &amp; Ekspor</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Bottom Sidebar Widget: Status Bobot -->
+      <div class="mt-8 pt-6 border-t border-outline-strong/20 flex flex-col gap-2.5">
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-outline-strong uppercase tracking-wider">Status Bobot</span>
+        <div class="bg-accent/10 border border-accent/30 rounded-md p-2.5 flex flex-col gap-2">
+          <!-- COMPONENT: badge-status -->
+          <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-accent text-on-accent font-label text-label-sm w-fit">
+            <span class="material-symbols-outlined text-label-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+            <span data-design-text-token="label-sm">Total Bobot: 1.00 (Valid)</span>
+          </span>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-outline-strong">7 kriteria aktif siap dihitung dengan metode MAUT.</p>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="flex-1 min-w-0 p-gutter-lg lg:p-page-margin">
+      <div class="max-w-6xl mx-auto flex flex-col gap-gutter-xl">
+
+        <!-- Top Header -->
+        <header class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-gutter-md">
+          <div class="flex flex-col gap-1">
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-navy-deep text-balance">Hasil Evaluasi &amp; Pemeringkatan Lokasi</h1>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted">Kabupaten Purwakarta — Rekomendasi cabang UMKM berdasarkan nilai utilitas total V(x)</p>
+          </div>
+          <div class="flex items-center gap-3 shrink-0">
+            <!-- COMPONENT: button-primary -->
+            <button id="btn-export-csv" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded bg-accent text-on-accent font-label text-label-lg shadow-sm hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-opacity duration-state-change ease-state-change cursor-pointer">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">download</span>
+              <span data-design-text-token="label-lg">Unduh Hasil (CSV)</span>
+            </button>
+          </div>
+        </header>
+
+        <!-- Toast feedback (hidden by default) -->
+        <div id="export-toast" hidden role="status" class="bg-surface-card border border-accent rounded-md px-4 py-3 flex items-center justify-between gap-3 shadow-sm">
+          <div class="flex items-center gap-2.5">
+            <span class="material-symbols-outlined text-on-accent-tint text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-navy-deep">Ringkasan peringkat MAUT siap diekspor melalui panel Ekspor kanvas.</span>
+          </div>
+          <button id="btn-close-toast" type="button" aria-label="Tutup notifikasi" class="text-on-surface-muted hover:text-navy-deep cursor-pointer">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <!-- Winner Highlight Banner Card -->
+        <!-- COMPONENT: card-elevated -->
+        <section aria-label="Sorotan Rekomendasi Terbaik" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-accent-tint border border-accent/30 rounded-md p-gutter-lg shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-gutter-md">
+          <div class="flex items-start gap-4">
+            <div class="w-12 h-12 rounded-md bg-accent text-on-accent flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-headline-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">workspace_premium</span>
+            </div>
+            <div class="flex flex-col gap-1">
+              <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-navy-deep">
+                Rekomendasi Terbaik #1: Kawasan Jl. Raya Sadang (Ciwareng) — Nilai Evaluasi Total V(x) = 0.7081
+              </h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-subtle max-w-3xl text-pretty">
+                Unggul konsisten berkat kombinasi potensi pasar tinggi (4.500 jiwa/km²), tingkat keamanan maksimal (5/5), jarak fasilitas umum terdekat (0,4 km), serta jumlah kompetitor terendah (2 unit).
+              </p>
+            </div>
+          </div>
+          <div class="shrink-0">
+            <!-- COMPONENT: badge-numeric -->
+            <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-accent text-on-accent font-label text-label-sm tabular-nums">
+              <span data-design-text-token="label-sm">V(x): 0.7081</span>
+            </span>
+          </div>
+        </section>
+
+        <!-- Two-Column Split Section: Ranked Table + Horizontal Bar Chart -->
+        <section aria-label="Peringkat dan Perbandingan Skor" class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch">
+
+          <!-- Left Card: Tabel Peringkat Alternatif -->
+          <!-- COMPONENT: card-elevated -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="lg:col-span-6 bg-surface-card text-on-surface-card border border-outline rounded-md shadow-sm overflow-hidden flex flex-col h-full">
+            <header class="px-gutter-lg py-gutter-md border-b border-outline">
+              <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-navy-deep">Tabel Peringkat Alternatif</h2>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Urutan prioritas cabang berdasarkan skor utilitas total V(x)</p>
+            </header>
+            <!-- COMPONENT: table-standard -->
+            <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="w-full overflow-x-auto flex-1">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="bg-surface-subtle border-b border-outline">
+                    <th scope="col" class="px-4 py-3 font-label text-label-md text-navy-deep">
+                      <span data-design-text-token="label-md">Peringkat</span>
+                    </th>
+                    <th scope="col" class="px-4 py-3 font-label text-label-md text-navy-deep">
+                      <span data-design-text-token="label-md">Kode</span>
+                    </th>
+                    <th scope="col" class="px-4 py-3 font-label text-label-md text-navy-deep">
+                      <span data-design-text-token="label-md">Nama Kawasan</span>
+                    </th>
+                    <th scope="col" class="px-4 py-3 font-label text-label-md text-navy-deep text-right">
+                      <span data-design-text-token="label-md">Nilai V(x)</span>
+                    </th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-outline">
+                  <tr class="bg-accent-tint/50">
+                    <td class="px-4 py-3.5">
+                      <span data-design-text-token="label-sm" class="inline-flex items-center justify-center px-2.5 py-0.5 rounded-full bg-accent text-on-accent font-label text-label-sm tabular-nums">#1</span>
+                    </td>
+                    <td class="px-4 py-3.5 font-mono text-mono-sm text-on-accent-tint">
+                      <span data-design-text-token="mono-sm">A5</span>
+                    </td>
+                    <td class="px-4 py-3.5 font-body text-body-md text-navy-deep">
+                      <span data-design-text-token="body-md">Kawasan Jl. Raya Sadang (Ciwareng)</span>
+                    </td>
+                    <td class="px-4 py-3.5 font-label text-label-lg text-on-accent-tint text-right tabular-nums">
+                      <span data-design-text-token="label-lg">0.7081</span>
+                    </td>
+                  </tr>
+                  <tr class="hover:bg-surface transition-colors duration-state-change">
+                    <td class="px-4 py-3.5">
+                      <span data-design-text-token="label-sm" class="inline-flex items-center justify-center px-2.5 py-0.5 rounded-full bg-navy-deep text-on-navy-deep font-label text-label-sm tabular-nums">#2</span>
+                    </td>
+                    <td class="px-4 py-3.5 font-mono text-mono-sm text-primary">
+                      <span data-design-text-token="mono-sm">A3</span>
+                    </td>
+                    <td class="px-4 py-3.5 font-body text-body-md text-on-surface">
+                      <span data-design-text-token="body-md">Kawasan Jl. Ibrahim Singadilaga</span>
+                    </td>
+                    <td class="px-4 py-3.5 font-body text-body-md text-navy-deep text-right tabular-nums">
+                      <span data-design-text-token="body-md">0.6625</span>
+                    </td>
+                  </tr>
+                  <tr class="hover:bg-surface transition-colors duration-state-change">
+                    <td class="px-4 py-3.5">
+                      <span data-design-text-token="label-sm" class="inline-flex items-center justify-center px-2.5 py-0.5 rounded-full bg-surface-subtle text-on-surface-subtle font-label text-label-sm tabular-nums">#3</span>
+                    </td>
+                    <td class="px-4 py-3.5 font-mono text-mono-sm text-primary">
+                      <span data-design-text-token="mono-sm">A1</span>
+                    </td>
+                    <td class="px-4 py-3.5 font-body text-body-md text-on-surface">
+                      <span data-design-text-token="body-md">Kawasan Jl. Veteran (Ciseureuh)</span>
+                    </td>
+                    <td class="px-4 py-3.5 font-body text-body-md text-navy-deep text-right tabular-nums">
+                      <span data-design-text-token="body-md">0.5906</span>
+                    </td>
+                  </tr>
+                  <tr class="hover:bg-surface transition-colors duration-state-change">
+                    <td class="px-4 py-3.5">
+                      <span data-design-text-token="label-sm" class="inline-flex items-center justify-center px-2.5 py-0.5 rounded-full bg-surface-subtle text-on-surface-subtle font-label text-label-sm tabular-nums">#4</span>
+                    </td>
+                    <td class="px-4 py-3.5 font-mono text-mono-sm text-primary">
+                      <span data-design-text-token="mono-sm">A2</span>
+                    </td>
+                    <td class="px-4 py-3.5 font-body text-body-md text-on-surface">
+                      <span data-design-text-token="body-md">Kawasan Jl. RE Martadinata</span>
+                    </td>
+                    <td class="px-4 py-3.5 font-body text-body-md text-navy-deep text-right tabular-nums">
+                      <span data-design-text-token="body-md">0.5215</span>
+                    </td>
+                  </tr>
+                  <tr class="hover:bg-surface transition-colors duration-state-change">
+                    <td class="px-4 py-3.5">
+                      <span data-design-text-token="label-sm" class="inline-flex items-center justify-center px-2.5 py-0.5 rounded-full bg-surface-subtle text-on-surface-subtle font-label text-label-sm tabular-nums">#5</span>
+                    </td>
+                    <td class="px-4 py-3.5 font-mono text-mono-sm text-primary">
+                      <span data-design-text-token="mono-sm">A4</span>
+                    </td>
+                    <td class="px-4 py-3.5 font-body text-body-md text-on-surface">
+                      <span data-design-text-token="body-md">Kawasan Jl. Raya Bungursari</span>
+                    </td>
+                    <td class="px-4 py-3.5 font-body text-body-md text-navy-deep text-right tabular-nums">
+                      <span data-design-text-token="body-md">0.4250</span>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+
+          <!-- Right Card: Grafik Perbandingan Skor V(x) -->
+          <!-- COMPONENT: card-elevated -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="lg:col-span-6 bg-surface-card text-on-surface-card border border-outline rounded-md shadow-sm p-gutter-lg flex flex-col justify-between gap-gutter-lg h-full">
+            <header>
+              <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-navy-deep">Grafik Perbandingan Skor V(x)</h2>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Skala utilitas total 0.0000 hingga 1.0000</p>
+            </header>
+
+            <div class="flex flex-col gap-4 my-auto">
+              <!-- Bar 1: A5 -->
+              <div class="flex flex-col gap-1.5">
+                <div class="flex items-center justify-between gap-2">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-on-accent-tint">A5 • Jl. Raya Sadang (Ciwareng)</span>
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-on-accent-tint tabular-nums">0.7081</span>
+                </div>
+                <div class="w-full h-3.5 rounded-full bg-surface-subtle overflow-hidden">
+                  <div class="h-full rounded-full bg-accent" style="width: 70.81%;"></div>
+                </div>
+              </div>
+
+              <!-- Bar 2: A3 -->
+              <div class="flex flex-col gap-1.5">
+                <div class="flex items-center justify-between gap-2">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-navy-deep">A3 • Jl. Ibrahim Singadilaga</span>
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-navy-deep tabular-nums">0.6625</span>
+                </div>
+                <div class="w-full h-3.5 rounded-full bg-surface-subtle overflow-hidden">
+                  <div class="h-full rounded-full bg-navy-deep" style="width: 66.25%;"></div>
+                </div>
+              </div>
+
+              <!-- Bar 3: A1 -->
+              <div class="flex flex-col gap-1.5">
+                <div class="flex items-center justify-between gap-2">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-navy-deep">A1 • Jl. Veteran (Ciseureuh)</span>
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-navy-deep tabular-nums">0.5906</span>
+                </div>
+                <div class="w-full h-3.5 rounded-full bg-surface-subtle overflow-hidden">
+                  <div class="h-full rounded-full bg-navy-deep" style="width: 59.06%;"></div>
+                </div>
+              </div>
+
+              <!-- Bar 4: A2 -->
+              <div class="flex flex-col gap-1.5">
+                <div class="flex items-center justify-between gap-2">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-navy-deep">A2 • Jl. RE Martadinata</span>
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-navy-deep tabular-nums">0.5215</span>
+                </div>
+                <div class="w-full h-3.5 rounded-full bg-surface-subtle overflow-hidden">
+                  <div class="h-full rounded-full bg-navy-deep" style="width: 52.15%;"></div>
+                </div>
+              </div>
+
+              <!-- Bar 5: A4 -->
+              <div class="flex flex-col gap-1.5">
+                <div class="flex items-center justify-between gap-2">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-navy-deep">A4 • Jl. Raya Bungursari</span>
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-navy-deep tabular-nums">0.4250</span>
+                </div>
+                <div class="w-full h-3.5 rounded-full bg-surface-subtle overflow-hidden">
+                  <div class="h-full rounded-full bg-navy-deep" style="width: 42.50%;"></div>
+                </div>
+              </div>
+            </div>
+
+            <footer class="pt-3 border-t border-outline flex items-center justify-between gap-2">
+              <div class="flex items-center gap-4">
+                <span class="inline-flex items-center gap-1.5 font-label text-label-md text-on-surface-muted">
+                  <span class="w-2.5 h-2.5 rounded-full bg-accent inline-block"></span>
+                  <span>Peringkat #1</span>
+                </span>
+                <span class="inline-flex items-center gap-1.5 font-label text-label-md text-on-surface-muted">
+                  <span class="w-2.5 h-2.5 rounded-full bg-navy-deep inline-block"></span>
+                  <span>Alternatif Lainnya</span>
+                </span>
+              </div>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted tabular-nums">Selisih #1 vs #2: +0.0456</span>
+            </footer>
+          </article>
+        </section>
+
+        <!-- Bottom Card: Transparansi Perhitungan Metode MAUT -->
+        <!-- COMPONENT: card-action -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-card text-on-surface-card border border-outline rounded-md shadow-sm overflow-hidden">
+          <header class="px-gutter-lg py-gutter-md border-b border-outline flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+            <div class="flex flex-col gap-0.5">
+              <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-navy-deep">Transparansi Perhitungan Metode MAUT</h2>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Audit langkah normalisasi utilitas marginal Uij hingga agregasi berbobot</p>
+            </div>
+
+            <!-- Pill-style navigation tabs -->
+            <div role="tablist" aria-label="Tahapan Perhitungan MAUT" class="inline-flex items-center gap-1 bg-surface-subtle p-1 rounded-md border border-outline shrink-0">
+              <button id="tab-norm" role="tab" aria-selected="true" aria-controls="panel-norm" type="button" class="px-2.5 py-1.5 rounded bg-accent text-on-accent font-label text-label-md transition-colors duration-state-change cursor-pointer shrink-0">
+                <span data-design-text-token="label-md">Matriks Normalisasi (0–1)</span>
+              </button>
+              <button id="tab-weighted" role="tab" aria-selected="false" aria-controls="panel-weighted" type="button" class="px-2.5 py-1.5 rounded text-on-surface-muted hover:text-navy-deep font-label text-label-md transition-colors duration-state-change cursor-pointer shrink-0">
+                <span data-design-text-token="label-md">Kontribusi Berbobot (Wj × Uij)</span>
+              </button>
+              <button id="tab-formula" role="tab" aria-selected="false" aria-controls="panel-formula" type="button" class="px-2.5 py-1.5 rounded text-on-surface-muted hover:text-navy-deep font-label text-label-md transition-colors duration-state-change cursor-pointer shrink-0">
+                <span data-design-text-token="label-md">Rumus Matematis</span>
+              </button>
+            </div>
+          </header>
+
+          <!-- Panel 1: Matriks Normalisasi (0–1) -->
+          <div id="panel-norm" role="tabpanel" aria-labelledby="tab-norm" class="w-full overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-surface-subtle border-b border-outline">
+                  <th scope="col" class="px-4 py-3 font-label text-label-md text-navy-deep">
+                    <span data-design-text-token="label-md">Kode</span>
+                  </th>
+                  <th scope="col" class="px-4 py-3 font-label text-label-md text-navy-deep min-w-[200px]">
+                    <span data-design-text-token="label-md">Alternatif Lokasi</span>
+                  </th>
+                  <th scope="col" class="px-3 py-3 font-label text-label-md text-navy-deep text-right">
+                    <span data-design-text-token="label-md">C1 (Benefit)</span>
+                  </th>
+                  <th scope="col" class="px-3 py-3 font-label text-label-md text-navy-deep text-right">
+                    <span data-design-text-token="label-md">C2 (Benefit)</span>
+                  </th>
+                  <th scope="col" class="px-3 py-3 font-label text-label-md text-navy-deep text-right">
+                    <span data-design-text-token="label-md">C3 (Cost)</span>
+                  </th>
+                  <th scope="col" class="px-3 py-3 font-label text-label-md text-navy-deep text-right">
+                    <span data-design-text-token="label-md">C4 (Benefit)</span>
+                  </th>
+                  <th scope="col" class="px-3 py-3 font-label text-label-md text-navy-deep text-right">
+                    <span data-design-text-token="label-md">C5 (Cost)</span>
+                  </th>
+                  <th scope="col" class="px-3 py-3 font-label text-label-md text-navy-deep text-right">
+                    <span data-design-text-token="label-md">C6 (Cost)</span>
+                  </th>
+                  <th scope="col" class="px-4 py-3 font-label text-label-md text-navy-deep text-right">
+                    <span data-design-text-token="label-md">C7 (Benefit)</span>
+                  </th>
+                </tr>
+              </thead>
+              <tbody id="norm-tbody" class="divide-y divide-outline">
+                <!-- Populated by script with Cobalt Blue opacity shades and neutral gray for 0.0000 -->
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Panel 2: Kontribusi Berbobot (Wj x Uij) -->
+          <div id="panel-weighted" role="tabpanel" aria-labelledby="tab-weighted" hidden class="w-full overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-surface-subtle border-b border-outline">
+                  <th scope="col" class="px-4 py-3 font-label text-label-md text-navy-deep">Kode</th>
+                  <th scope="col" class="px-4 py-3 font-label text-label-md text-navy-deep">Alternatif Lokasi</th>
+                  <th scope="col" class="px-3 py-3 font-label text-label-md text-navy-deep text-right">W1·U1 (0.20)</th>
+                  <th scope="col" class="px-3 py-3 font-label text-label-md text-navy-deep text-right">W2·U2 (0.15)</th>
+                  <th scope="col" class="px-3 py-3 font-label text-label-md text-navy-deep text-right">W3·U3 (0.15)</th>
+                  <th scope="col" class="px-3 py-3 font-label text-label-md text-navy-deep text-right">W4·U4 (0.15)</th>
+                  <th scope="col" class="px-3 py-3 font-label text-label-md text-navy-deep text-right">W5·U5 (0.10)</th>
+                  <th scope="col" class="px-3 py-3 font-label text-label-md text-navy-deep text-right">W6·U6 (0.10)</th>
+                  <th scope="col" class="px-4 py-3 font-label text-label-md text-navy-deep text-right">W7·U7 (0.15)</th>
+                </tr>
+              </thead>
+              <tbody id="weighted-tbody" class="divide-y divide-outline"></tbody>
+            </table>
+          </div>
+
+          <!-- Panel 3: Rumus Matematis -->
+          <div id="panel-formula" role="tabpanel" aria-labelledby="tab-formula" hidden class="p-gutter-lg grid grid-cols-1 md:grid-cols-3 gap-gutter-md">
+            <div class="p-4 rounded-md bg-surface border border-outline flex flex-col gap-2">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-accent-tint">1. Normalisasi Benefit</span>
+              <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-navy-deep">U(x) = (x - min) / (max - min)</p>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Diterapkan pada C1, C2, C4, dan C7 di mana nilai lebih besar lebih menguntungkan.</p>
+            </div>
+            <div class="p-4 rounded-md bg-surface border border-outline flex flex-col gap-2">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-accent-tint">2. Normalisasi Cost</span>
+              <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-navy-deep">U(x) = (max - x) / (max - min)</p>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Diterapkan pada C3, C5, dan C6 di mana biaya, jarak, atau kompetitor lebih rendah lebih baik.</p>
+            </div>
+            <div class="p-4 rounded-md bg-surface border border-outline flex flex-col gap-2">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-accent-tint">3. Evaluasi Total V(x)</span>
+              <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-navy-deep">V(x) = Σ (Wj × Uij)</p>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Penjumlahan utilitas marginal dikali bobot kriteria dengan syarat ΣWj = 1.00.</p>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const NORM_ROWS = [
+        { code: 'A1', name: 'Kawasan Jl. Veteran (Ciseureuh)', u: [0.6471, 0.7692, 0.0000, 0.7778, 0.8333, 0.5000, 0.5000] },
+        { code: 'A2', name: 'Kawasan Jl. RE Martadinata', u: [0.4118, 0.3846, 0.5000, 0.5556, 0.5833, 0.7500, 1.0000] },
+        { code: 'A3', name: 'Kawasan Jl. Ibrahim Singadilaga', u: [1.0000, 1.0000, 0.7500, 0.0000, 1.0000, 0.0000, 0.0000] },
+        { code: 'A4', name: 'Kawasan Jl. Raya Bungursari', u: [0.0000, 0.0000, 1.0000, 1.0000, 0.0000, 1.0000, 0.5000] },
+        { code: 'A5', name: 'Kawasan Jl. Raya Sadang (Ciwareng)', u: [0.8235, 0.6154, 0.2500, 0.6667, 0.9167, 1.0000, 1.0000] }
+      ];
+      const WEIGHTS = [0.20, 0.15, 0.15, 0.15, 0.10, 0.10, 0.15];
+
+      function cellShadeClass(val) {
+        if (val === 0) return 'bg-surface-subtle text-on-surface-muted';
+        if (val >= 0.999) return 'bg-accent text-on-accent';
+        if (val >= 0.75) return 'bg-accent/25 text-navy-deep';
+        if (val >= 0.45) return 'bg-accent/15 text-navy-deep';
+        return 'bg-accent/5 text-navy-deep';
+      }
+
+      document.getElementById('norm-tbody').innerHTML = NORM_ROWS.map(row => {
+        const isTop = row.code === 'A5';
+        return `
+          <tr class="${isTop ? 'bg-accent-tint/30' : 'hover:bg-surface'} transition-colors duration-state-change">
+            <td class="px-4 py-3 font-mono text-mono-sm ${isTop ? 'text-on-accent-tint' : 'text-primary'}">
+              <span data-design-text-token="mono-sm">${row.code}</span>
+            </td>
+            <td class="px-4 py-3 font-body text-body-md text-navy-deep">
+              <span data-design-text-token="body-md">${row.name}</span>
+            </td>
+            ${row.u.map(v => `
+              <td class="px-3 py-3 text-right tabular-nums">
+                <span data-design-text-token="mono-sm" class="inline-block px-2.5 py-1 rounded font-mono text-mono-sm ${cellShadeClass(v)}">${v.toFixed(4)}</span>
+              </td>
+            `).join('')}
+          </tr>
+        `;
+      }).join('');
+
+      document.getElementById('weighted-tbody').innerHTML = NORM_ROWS.map(row => {
+        const isTop = row.code === 'A5';
+        return `
+          <tr class="${isTop ? 'bg-accent-tint/30' : 'hover:bg-surface'} transition-colors duration-state-change">
+            <td class="px-4 py-3 font-mono text-mono-sm ${isTop ? 'text-on-accent-tint' : 'text-primary'}">${row.code}</td>
+            <td class="px-4 py-3 font-body text-body-md text-navy-deep">${row.name}</td>
+            ${row.u.map((v, idx) => `
+              <td class="px-3 py-3 font-mono text-mono-sm text-navy-deep text-right tabular-nums">${(v * WEIGHTS[idx]).toFixed(4)}</td>
+            `).join('')}
+          </tr>
+        `;
+      }).join('');
+
+      // Tab switching
+      const tabs = [
+        { btn: document.getElementById('tab-norm'), panel: document.getElementById('panel-norm') },
+        { btn: document.getElementById('tab-weighted'), panel: document.getElementById('panel-weighted') },
+        { btn: document.getElementById('tab-formula'), panel: document.getElementById('panel-formula') }
+      ];
+
+      tabs.forEach(({ btn, panel }) => {
+        btn.addEventListener('click', () => {
+          tabs.forEach(t => {
+            const active = t.btn === btn;
+            t.btn.setAttribute('aria-selected', active ? 'true' : 'false');
+            t.btn.className = active
+              ? 'px-3.5 py-1.5 rounded bg-accent text-on-accent font-label text-label-md transition-colors duration-state-change cursor-pointer'
+              : 'px-3.5 py-1.5 rounded text-on-surface-muted hover:text-navy-deep font-label text-label-md transition-colors duration-state-change cursor-pointer';
+            if (active) {
+              t.panel.removeAttribute('hidden');
+            } else {
+              t.panel.setAttribute('hidden', '');
+            }
+          });
+        });
+      });
+
+      // Toast for CSV export button
+      const toast = document.getElementById('export-toast');
+      document.getElementById('btn-export-csv').addEventListener('click', () => {
+        toast.removeAttribute('hidden');
+      });
+      document.getElementById('btn-close-toast').addEventListener('click', () => {
+        toast.setAttribute('hidden', '');
+      });
+    })();
+  </script>
+
+
+</body></html>
