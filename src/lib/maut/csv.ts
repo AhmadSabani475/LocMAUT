@@ -1,8 +1,16 @@
 import type { MautResult } from './types';
 
-function escapeCsvCell(value: string | number): string {
-  const str = String(value);
-  if (str.includes(',') || str.includes('"') || str.includes('\n')) {
+const FORMULA_PREFIX = /^[=+\-@\t\r]/;
+
+/**
+ * Neutralizes CSV/Excel formula injection (OWASP) and properly quotes CSV cells.
+ */
+export function escapeCsvCell(value: string | number): string {
+  let str = String(value);
+  if (typeof value === 'string' && FORMULA_PREFIX.test(str)) {
+    str = `'${str}`;
+  }
+  if (str.includes(',') || str.includes('"') || str.includes('\n') || str.includes('\r')) {
     return `"${str.replace(/"/g, '""')}"`;
   }
   return str;

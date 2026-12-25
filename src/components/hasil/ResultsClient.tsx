@@ -2,20 +2,16 @@
 
 import { useMemo, useState } from 'react';
 import { X } from 'lucide-react';
-import type { Alternative, Criterion } from '@/lib/maut/types';
 import { calculateMaut, formatMetricValue } from '@/lib/maut/engine';
 import { buildRankingCsv } from '@/lib/maut/csv';
-import { downloadMautPdfReport } from '@/lib/maut/pdf';
 import { useCalculationMode } from '@/components/providers/ModeProvider';
+import { useWorkspace } from '@/components/providers/WorkspaceProvider';
 
-interface ResultsClientProps {
-  criteria: Criterion[];
-  alternatives: Alternative[];
-}
-
-export function ResultsClient({ criteria, alternatives }: ResultsClientProps) {
+export function ResultsClient() {
   const { mode } = useCalculationMode();
+  const { criteria, alternatives } = useWorkspace();
   const [toast, setToast] = useState<string | null>(null);
+  const [pdfLoading, setPdfLoading] = useState(false);
 
   const rawResult = useMemo(
     () => calculateMaut(criteria, alternatives, 'raw'),
@@ -47,13 +43,19 @@ export function ResultsClient({ criteria, alternatives }: ResultsClientProps) {
     );
   };
 
-  const handleDownloadPdf = () => {
-    downloadMautPdfReport(activeResult);
-    setToast(
-      `Laporan PDF lengkap (perhitungan pertahap + kesimpulan) berhasil diunduh (${
-        mode === 'raw' ? 'Mode Nilai Asli' : 'Mode Skor 1–5'
-      }).`
-    );
+  const handleDownloadPdf = async () => {
+    setPdfLoading(true);
+    try {
+      const { downloadMautPdfReport } = await import('@/lib/maut/pdf');
+      downloadMautPdfReport(activeResult);
+      setToast(
+        `Laporan PDF lengkap (perhitungan pertahap + kesimpulan) berhasil diunduh (${
+          mode === 'raw' ? 'Mode Nilai Asli' : 'Mode Skor 1–5'
+        }).`
+      );
+    } finally {
+      setPdfLoading(false);
+    }
   };
 
   return (
@@ -81,10 +83,11 @@ export function ResultsClient({ criteria, alternatives }: ResultsClientProps) {
 
           <button
             type="button"
+            disabled={pdfLoading}
             onClick={handleDownloadPdf}
-            className="inline-flex items-center justify-center px-5 py-2.5 rounded-xl bg-accent text-white text-sm font-semibold shadow-2xs hover:bg-accent-hover transition-colors cursor-pointer"
+            className="inline-flex items-center justify-center px-5 py-2.5 rounded-xl bg-accent text-white text-sm font-semibold shadow-2xs hover:bg-accent-hover transition-colors disabled:opacity-60 cursor-pointer"
           >
-            Unduh Laporan (PDF)
+            {pdfLoading ? 'Menyiapkan PDF...' : 'Unduh Laporan (PDF)'}
           </button>
         </div>
       </header>

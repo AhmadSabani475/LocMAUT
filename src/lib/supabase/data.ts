@@ -153,47 +153,13 @@ export const getUserWorkspaceData = cache(async (): Promise<WorkspaceData> => {
     };
   }
 
-  // Check existing criteria for this user
-  const { data: initialCriteriaRows, error: critError } = await supabase
-    .from('criteria')
-    .select('id, code, name, type, unit, raw_weight, is_qualitative, sort_order')
-    .eq('user_id', user.id)
-    .order('sort_order', { ascending: true });
-
-  let criteriaRows = initialCriteriaRows;
-
-  if (critError) {
-    return {
-      configured: true,
-      user,
-      criteria: [],
-      alternatives: [],
-      error: `Gagal memuat tabel database (${critError.message}). Pastikan Anda sudah menjalankan supabase/schema.sql di SQL Editor Supabase.`,
-    };
-  }
-
-  // Auto-seed new user with exact Excel data
-  if (!criteriaRows || criteriaRows.length === 0) {
-    try {
-      await seedUserData(supabase, user.id);
-      const refetch = await supabase
-        .from('criteria')
-        .select('id, code, name, type, unit, raw_weight, is_qualitative, sort_order')
-        .eq('user_id', user.id)
-        .order('sort_order', { ascending: true });
-      criteriaRows = refetch.data ?? [];
-    } catch (err) {
-      return {
-        configured: true,
-        user,
-        criteria: [],
-        alternatives: [],
-        error: err instanceof Error ? err.message : 'Gagal auto-seed data awal.',
-      };
-    }
-  }
-
-  const [{ data: altRows }, { data: evalRows }] = await Promise.all([
+  // Fetch all 3 tables in parallel in a single round-trip
+  const [critRes, altRes, evalRes] = await Promise.all([
+    supabase
+      .from('criteria')
+      .select('id, code, name, type, unit, raw_weight, is_qualitative, sort_order')
+      .eq('user_id', user.id)
+      .order('sort_order', { ascending: true }),
     supabase
       .from('alternatives')
       .select('id, code, name, sort_order')
@@ -204,6 +170,54 @@ export const getUserWorkspaceData = cache(async (): Promise<WorkspaceData> => {
       .select('alternative_id, criterion_id, value')
       .eq('user_id', user.id),
   ]);
+
+  if (critRes.error) {
+    return {
+      configured: true,
+      user,
+      criteria: [],
+      alternatives: [],
+      error: `Gagal memuat tabel database (${critRes.error.message}). Pastikan Anda sudah menjalankan supabase/schema.sql di SQL Editor Supabase.`,
+    };
+  }
+
+  let criteriaRows = critRes.data ?? [];
+  let altRows = altRes.data ?? [];
+  let evalRows = evalRes.data ?? [];
+
+  // Auto-seed new user with exact Excel data
+  if (criteriaRows.length === 0) {
+    try {
+      await seedUserData(supabase, user.id);
+      const [c2, a2, e2] = await Promise.all([
+        supabase
+          .from('criteria')
+          .select('id, code, name, type, unit, raw_weight, is_qualitative, sort_order')
+          .eq('user_id', user.id)
+          .order('sort_order', { ascending: true }),
+        supabase
+          .from('alternatives')
+          .select('id, code, name, sort_order')
+          .eq('user_id', user.id)
+          .order('sort_order', { ascending: true }),
+        supabase
+          .from('evaluations')
+          .select('alternative_id, criterion_id, value')
+          .eq('user_id', user.id),
+      ]);
+      criteriaRows = c2.data ?? [];
+      altRows = a2.data ?? [];
+      evalRows = e2.data ?? [];
+    } catch (err) {
+      return {
+        configured: true,
+        user,
+        criteria: [],
+        alternatives: [],
+        error: err instanceof Error ? err.message : 'Gagal auto-seed data awal.',
+      };
+    }
+  }
 
   const evalMap = new Map<string, Record<string, number>>();
   for (const ev of evalRows ?? []) {

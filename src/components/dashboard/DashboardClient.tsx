@@ -1,11 +1,13 @@
 'use client';
 
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import { useMemo, useState, useTransition } from 'react';
 import { Pencil, Trash2, X } from 'lucide-react';
-import type { Alternative, Criterion } from '@/lib/maut/types';
+import type { Alternative } from '@/lib/maut/types';
 import { calculateMaut, formatMetricValue } from '@/lib/maut/engine';
 import { useCalculationMode } from '@/components/providers/ModeProvider';
+import { useWorkspace } from '@/components/providers/WorkspaceProvider';
 import {
   createAlternativeAction,
   deleteAlternativeAction,
@@ -14,18 +16,10 @@ import {
   upsertEvaluationAction,
 } from '@/app/actions/spk';
 
-interface DashboardClientProps {
-  initialCriteria: Criterion[];
-  initialAlternatives: Alternative[];
-}
-
-export function DashboardClient({
-  initialCriteria,
-  initialAlternatives,
-}: DashboardClientProps) {
+export function DashboardClient() {
+  const router = useRouter();
   const { mode } = useCalculationMode();
-  const [alternatives, setAlternatives] =
-    useState<Alternative[]>(initialAlternatives);
+  const { criteria: initialCriteria, alternatives, setAlternatives } = useWorkspace();
   const [editingCell, setEditingCell] = useState<{
     altId: string;
     critId: string;
@@ -151,7 +145,14 @@ export function DashboardClient({
         setFeedback({ type: 'error', text: res.error ?? 'Gagal menyimpan data.' });
       } else {
         closeModal();
-        window.location.reload();
+        setFeedback({
+          type: 'success',
+          text:
+            modalMode === 'edit'
+              ? 'Alternatif berhasil diperbarui.'
+              : 'Alternatif baru berhasil ditambahkan.',
+        });
+        router.refresh();
       }
     });
   };
@@ -188,7 +189,11 @@ export function DashboardClient({
           text: res.error ?? 'Gagal mereset data demo.',
         });
       } else {
-        window.location.reload();
+        setFeedback({
+          type: 'success',
+          text: 'Data berhasil dikembalikan ke kondisi awal Excel.',
+        });
+        router.refresh();
       }
     });
   };

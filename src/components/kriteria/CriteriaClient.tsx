@@ -1,20 +1,24 @@
 'use client';
 
-import { useMemo, useState, useTransition } from 'react';
+import { useRouter } from 'next/navigation';
+import { useEffect, useMemo, useState, useTransition } from 'react';
 import { Trash2, X } from 'lucide-react';
 import type { Criterion, CriterionType } from '@/lib/maut/types';
+import { useWorkspace } from '@/components/providers/WorkspaceProvider';
 import {
   createCriterionAction,
   deleteCriterionAction,
   updateCriteriaBatchAction,
 } from '@/app/actions/spk';
 
-interface CriteriaClientProps {
-  initialCriteria: Criterion[];
-}
+export function CriteriaClient() {
+  const router = useRouter();
+  const { criteria, setCriteria } = useWorkspace();
+  const [rows, setRows] = useState<Criterion[]>(criteria);
 
-export function CriteriaClient({ initialCriteria }: CriteriaClientProps) {
-  const [rows, setRows] = useState<Criterion[]>(initialCriteria);
+  useEffect(() => {
+    setRows(criteria);
+  }, [criteria]);
   const [showAddModal, setShowAddModal] = useState(false);
   const [newCode, setNewCode] = useState('');
   const [newName, setNewName] = useState('');
@@ -73,10 +77,12 @@ export function CriteriaClient({ initialCriteria }: CriteriaClientProps) {
           text: res.error ?? 'Gagal menyimpan perubahan kriteria.',
         });
       } else {
+        setCriteria(rows);
         setFeedback({
           type: 'success',
           text: 'Kriteria & bobot berhasil disimpan ke Supabase. Seluruh perhitungan MAUT otomatis diperbarui.',
         });
+        router.refresh();
       }
     });
   };
@@ -102,7 +108,11 @@ export function CriteriaClient({ initialCriteria }: CriteriaClientProps) {
         setFeedback({ type: 'error', text: res.error ?? 'Gagal menambah kriteria.' });
       } else {
         setShowAddModal(false);
-        window.location.reload();
+        setFeedback({
+          type: 'success',
+          text: 'Kriteria baru berhasil ditambahkan.',
+        });
+        router.refresh();
       }
     });
   };
@@ -114,11 +124,14 @@ export function CriteriaClient({ initialCriteria }: CriteriaClientProps) {
       if (!res.ok) {
         setFeedback({ type: 'error', text: res.error ?? 'Gagal menghapus kriteria.' });
       } else {
-        setRows((curr) => curr.filter((r) => r.id !== c.id));
+        const next = rows.filter((r) => r.id !== c.id);
+        setRows(next);
+        setCriteria(next);
         setFeedback({
           type: 'success',
           text: `Kriteria ${c.code} dihapus & bobot otomatis dinormalisasi ulang.`,
         });
+        router.refresh();
       }
     });
   };

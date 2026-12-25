@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { calculateMaut, convertToScale5, normalizeUtility } from '@/lib/maut/engine';
+import { escapeCsvCell } from '@/lib/maut/csv';
 import { SEED_ALTERNATIVES, SEED_CRITERIA } from '@/lib/maut/seed-data';
 import type { Alternative, Criterion } from '@/lib/maut/types';
 
@@ -111,5 +112,22 @@ describe('MAUT Engine — Paritas 100% dengan spk_maut_purwakarta.xlsx', () => {
     );
     const res = calculateMaut(modified, alternatives, 'raw');
     expect(res.best?.code).toBe('A4');
+  });
+
+  it('aman saat daftar alternatif kosong tanpa crash', () => {
+    const { criteria } = makeSeedFixtures();
+    const res = calculateMaut(criteria, [], 'raw');
+    expect(res.rows).toEqual([]);
+    expect(res.ranked).toEqual([]);
+    expect(res.best).toBeNull();
+    expect(res.marginTopTwo).toBe(0);
+  });
+
+  it('menetralkan CSV formula injection (=, +, -, @) pada ekspor CSV', () => {
+    expect(escapeCsvCell('=SUM(A1:A5)')).toBe("'=SUM(A1:A5)");
+    expect(escapeCsvCell('+cmd|/C calc')).toBe("'+cmd|/C calc");
+    expect(escapeCsvCell('-2+3')).toBe("'-2+3");
+    expect(escapeCsvCell('@evil')).toBe("'@evil");
+    expect(escapeCsvCell('Normal, Text')).toBe('"Normal, Text"');
   });
 });

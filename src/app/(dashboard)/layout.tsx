@@ -1,7 +1,7 @@
 import { redirect } from 'next/navigation';
 import { getUserWorkspaceData } from '@/lib/supabase/data';
-import { calculateMaut } from '@/lib/maut/engine';
 import { ModeProvider } from '@/components/providers/ModeProvider';
+import { WorkspaceProvider } from '@/components/providers/WorkspaceProvider';
 import { DashboardShell } from '@/components/layout/DashboardShell';
 import { SetupNotice } from '@/components/layout/SetupNotice';
 
@@ -22,7 +22,6 @@ export default async function DashboardLayout({
     redirect('/login');
   }
 
-  const summary = calculateMaut(workspace.criteria, workspace.alternatives, 'raw');
   const fullName =
     typeof workspace.user.user_metadata?.full_name === 'string'
       ? workspace.user.user_metadata.full_name
@@ -30,14 +29,17 @@ export default async function DashboardLayout({
 
   return (
     <ModeProvider>
-      <DashboardShell
-        userEmail={workspace.user.email ?? 'user@locmaut.id'}
-        userName={fullName}
-        criteriaCount={workspace.criteria.length}
-        totalNormalizedWeight={summary.totalNormalizedWeight}
+      <WorkspaceProvider
+        initialCriteria={workspace.criteria}
+        initialAlternatives={workspace.alternatives}
       >
-        {children}
-      </DashboardShell>
+        <DashboardShell
+          userEmail={workspace.user.email ?? 'user@locmaut.id'}
+          userName={fullName}
+        >
+          {children}
+        </DashboardShell>
+      </WorkspaceProvider>
     </ModeProvider>
   );
 }

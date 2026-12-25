@@ -1,16 +1,10 @@
 'use client';
 
 import { useMemo, useState } from 'react';
-import type { Alternative, Criterion } from '@/lib/maut/types';
 import { calculateMaut, formatMetricValue } from '@/lib/maut/engine';
 import { QUALITATIVE_RUBRIC_C7 } from '@/lib/maut/seed-data';
-import { downloadMautPdfReport } from '@/lib/maut/pdf';
 import { useCalculationMode } from '@/components/providers/ModeProvider';
-
-interface CalculationClientProps {
-  criteria: Criterion[];
-  alternatives: Alternative[];
-}
+import { useWorkspace } from '@/components/providers/WorkspaceProvider';
 
 type CalcTab = 'norm' | 'weighted' | 'scale5' | 'formula';
 
@@ -22,17 +16,26 @@ function utilityShadeClass(val: number): string {
   return 'bg-accent/5 text-navy-deep';
 }
 
-export function CalculationClient({
-  criteria,
-  alternatives,
-}: CalculationClientProps) {
+export function CalculationClient() {
   const { mode } = useCalculationMode();
+  const { criteria, alternatives } = useWorkspace();
   const [activeTab, setActiveTab] = useState<CalcTab>('norm');
+  const [pdfLoading, setPdfLoading] = useState(false);
 
   const result = useMemo(
     () => calculateMaut(criteria, alternatives, mode),
     [criteria, alternatives, mode]
   );
+
+  const handleDownloadPdf = async () => {
+    setPdfLoading(true);
+    try {
+      const { downloadMautPdfReport } = await import('@/lib/maut/pdf');
+      downloadMautPdfReport(result);
+    } finally {
+      setPdfLoading(false);
+    }
+  };
 
   const quantitativeCriteria = result.criteria.filter((c) => !c.isQualitative);
 
@@ -58,10 +61,11 @@ export function CalculationClient({
           </span>
           <button
             type="button"
-            onClick={() => downloadMautPdfReport(result)}
-            className="inline-flex items-center justify-center px-4 py-2 rounded-xl bg-accent text-white text-xs font-semibold shadow-2xs hover:bg-accent-hover transition-colors cursor-pointer"
+            disabled={pdfLoading}
+            onClick={handleDownloadPdf}
+            className="inline-flex items-center justify-center px-4 py-2 rounded-xl bg-accent text-white text-xs font-semibold shadow-2xs hover:bg-accent-hover transition-colors disabled:opacity-60 cursor-pointer"
           >
-            Unduh Laporan (PDF)
+            {pdfLoading ? 'Menyiapkan PDF...' : 'Unduh Laporan (PDF)'}
           </button>
         </div>
       </header>

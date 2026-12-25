@@ -10,6 +10,18 @@ export interface ActionResult {
   error?: string;
 }
 
+const uuidSchema = z.string().uuid('ID tidak valid.');
+
+function friendlyError(err: unknown, fallback: string): string {
+  if (err instanceof z.ZodError) {
+    return err.issues[0]?.message ?? fallback;
+  }
+  if (err instanceof Error && err.message.startsWith('APP:')) {
+    return err.message.slice(4);
+  }
+  console.error('[SPK Action Error]', err);
+  return fallback;
+}
 function revalidateAll() {
   revalidatePath('/dashboard');
   revalidatePath('/kriteria');
@@ -23,7 +35,7 @@ async function requireUser() {
     data: { user },
   } = await supabase.auth.getUser();
   if (!user) {
-    throw new Error('Sesi berakhir. Silakan login kembali.');
+    throw new Error('APP:Sesi berakhir. Silakan login kembali.');
   }
   return { supabase, user };
 }
@@ -150,6 +162,7 @@ export async function updateAlternativeAction(
   }
 ): Promise<ActionResult> {
   try {
+    const safeId = uuidSchema.parse(alternativeId);
     const parsed = alternativePayloadSchema.parse(input);
     const { supabase, user } = await requireUser();
 
@@ -159,14 +172,14 @@ export async function updateAlternativeAction(
         code: parsed.code.toUpperCase(),
         name: parsed.name,
       })
-      .eq('id', alternativeId)
+      .eq('id', safeId)
       .eq('user_id', user.id);
 
     if (altError) throw new Error(altError.message);
 
     const evalRows = Object.entries(parsed.values).map(([criterionId, value]) => ({
       user_id: user.id,
-      alternative_id: alternativeId,
+      alternative_id: safeId,
       criterion_id: criterionId,
       value,
     }));
@@ -183,7 +196,7 @@ export async function updateAlternativeAction(
   } catch (err) {
     return {
       ok: false,
-      error: err instanceof Error ? err.message : 'Gagal mengubah alternatif.',
+      error: friendlyError(err, 'Gagal mengubah alternatif.'),
     };
   }
 }
@@ -192,11 +205,12 @@ export async function deleteAlternativeAction(
   alternativeId: string
 ): Promise<ActionResult> {
   try {
+    const safeId = uuidSchema.parse(alternativeId);
     const { supabase, user } = await requireUser();
     const { error } = await supabase
       .from('alternatives')
       .delete()
-      .eq('id', alternativeId)
+      .eq('id', safeId)
       .eq('user_id', user.id);
 
     if (error) throw new Error(error.message);
@@ -205,21 +219,23 @@ export async function deleteAlternativeAction(
   } catch (err) {
     return {
       ok: false,
-      error: err instanceof Error ? err.message : 'Gagal menghapus alternatif.',
+      error: friendlyError(err, 'Gagal menghapus alternatif.'),
     };
   }
 }
 
-const criteriaUpdateSchema = z.array(
-  z.object({
-    id: z.string().uuid(),
-    name: z.string().trim().min(2).max(120),
-    type: z.enum(['Benefit', 'Cost']),
-    unit: z.string().trim().min(1).max(40),
-    rawWeight: z.number().positive('Bobot awal harus lebih besar dari 0'),
-    isQualitative: z.boolean(),
-  })
-);
+const criteriaUpdateSchema = z
+  .array(
+    z.object({
+      id: z.string().uuid(),
+      name: z.string().trim().min(2).max(120),
+      type: z.enum(['Benefit', 'Cost']),
+      unit: z.string().trim().min(1).max(40),
+      rawWeight: z.number().positive('Bobot awal harus lebih besar dari 0'),
+      isQualitative: z.boolean(),
+    })
+  )
+  .max(100, 'Maksimal 100 kriteria.');
 
 export async function updateCriteriaBatchAction(
   updates: {
@@ -235,27 +251,31 @@ export async function updateCriteriaBatchAction(
     const parsed = criteriaUpdateSchema.parse(updates);
     const { supabase, user } = await requireUser();
 
-    for (const item of parsed) {
-      const { error } = await supabase
-        .from('criteria')
-        .update({
-          name: item.name,
-          type: item.type,
-          unit: item.unit,
-          raw_weight: item.rawWeight,
-          is_qualitative: item.isQualitative,
-        })
-        .eq('id', item.id)
-        .eq('user_id', user.id);
-      if (error) throw new Error(error.message);
-    }
+    const results = await Promise.all(
+      parsed.map((item) =>
+        supabase
+          .from('criteria')
+          .update({
+            name: item.name,
+            type: item.type,
+            unit: item.unit,
+            raw_weight: item.rawWeight,
+            is_qualitative: item.isQualitative,
+          })
+          .eq('id', item.id)
+          .eq('user_id', user.id)
+      )
+    );
+
+    const firstErr = results.find((r) => r.error)?.error;
+    if (firstErr) throw new Error(firstErr.message);
 
     revalidateAll();
     return { ok: true };
   } catch (err) {
     return {
       ok: false,
-      error: err instanceof Error ? err.message : 'Gagal menyimpan kriteria & bobot.',
+      error: friendlyError(err, 'Gagal menyimpan kriteria & bobot.'),
     };
   }
 }
@@ -341,6 +361,7 @@ export async function deleteCriterionAction(
   criterionId: string
 ): Promise<ActionResult> {
   try {
+    const safeId = uuidSchema.parse(criterionId);
     const { supabase, user } = await requireUser();
 
     const { count } = await supabase
@@ -355,7 +376,7 @@ export async function deleteCriterionAction(
     const { error } = await supabase
       .from('criteria')
       .delete()
-      .eq('id', criterionId)
+      .eq('id', safeId)
       .eq('user_id', user.id);
 
     if (error) throw new Error(error.message);
@@ -364,7 +385,7 @@ export async function deleteCriterionAction(
   } catch (err) {
     return {
       ok: false,
-      error: err instanceof Error ? err.message : 'Gagal menghapus kriteria.',
+      error: friendlyError(err, 'Gagal menghapus kriteria.'),
     };
   }
 }

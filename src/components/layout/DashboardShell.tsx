@@ -17,13 +17,12 @@ import {
 } from 'lucide-react';
 import { logoutAction } from '@/app/actions/auth';
 import { useCalculationMode } from '@/components/providers/ModeProvider';
+import { useWorkspace } from '@/components/providers/WorkspaceProvider';
 import { BrandLogo } from '@/components/brand/BrandLogo';
 
 interface DashboardShellProps {
   userEmail: string;
   userName?: string;
-  criteriaCount: number;
-  totalNormalizedWeight: number;
   children: React.ReactNode;
 }
 
@@ -44,15 +43,17 @@ function getInitials(name: string): string {
 export function DashboardShell({
   userEmail,
   userName,
-  criteriaCount,
-  totalNormalizedWeight,
   children,
 }: DashboardShellProps) {
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [collapsed, setCollapsed] = useState(false);
   const { mode, setMode } = useCalculationMode();
+  const { criteria } = useWorkspace();
 
+  const criteriaCount = criteria.length;
+  const totalRaw = criteria.reduce((acc, c) => acc + (Number(c.rawWeight) || 0), 0);
+  const totalNormalizedWeight = totalRaw > 0 ? 1 : 0;
   const isWeightValid = Math.abs(totalNormalizedWeight - 1) < 1e-4;
   const displayName = userName || userEmail.split('@')[0] || 'Pengguna';
   const initials = getInitials(displayName);
