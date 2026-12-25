@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
+import { BrandLogo } from '@/components/brand/BrandLogo';
 
 interface LandingNavbarProps {
   isLoggedIn: boolean;
@@ -51,14 +52,9 @@ export function LandingNavbar({ isLoggedIn }: LandingNavbarProps) {
         <Link
           href="#beranda"
           onClick={() => setActiveId('beranda')}
-          className="flex flex-col"
+          className="flex items-center"
         >
-          <span className="text-base font-bold text-navy-deep leading-tight">
-            LocMAUT
-          </span>
-          <span className="text-[11px] text-ink-muted leading-tight">
-            Purwakarta UMKM
-          </span>
+          <BrandLogo size="md" />
         </Link>
 
         <nav

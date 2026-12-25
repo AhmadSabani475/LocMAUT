@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { useActionState } from 'react';
 import { registerAction, type AuthActionState } from '@/app/actions/auth';
+import { BrandLogo } from '@/components/brand/BrandLogo';
 
 const initialState: AuthActionState = {};
 
@@ -15,16 +16,10 @@ export default function RegisterPage() {
   return (
     <div className="min-h-screen bg-surface flex flex-col items-center justify-center p-5">
       <div className="w-full max-w-md flex flex-col gap-6">
-        <div className="text-center">
-          <Link
-            href="/"
-            className="text-xl font-bold text-navy-deep tracking-tight"
-          >
-            LocMAUT
+        <div className="flex justify-center">
+          <Link href="/">
+            <BrandLogo size="lg" subtitle="SPK Lokasi Cabang UMKM" />
           </Link>
-          <p className="text-xs text-ink-muted mt-1">
-            SPK Lokasi Cabang UMKM Purwakarta
-          </p>
         </div>
 
         <div className="card-elevated p-7 sm:p-8 flex flex-col gap-6">

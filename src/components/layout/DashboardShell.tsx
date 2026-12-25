@@ -17,6 +17,7 @@ import {
 } from 'lucide-react';
 import { logoutAction } from '@/app/actions/auth';
 import { useCalculationMode } from '@/components/providers/ModeProvider';
+import { BrandLogo } from '@/components/brand/BrandLogo';
 
 interface DashboardShellProps {
   userEmail: string;
@@ -69,16 +70,9 @@ export function DashboardShell({
       <div className="flex flex-col gap-5">
         {/* Brand Header */}
         <div className="flex items-center justify-between gap-2 px-1">
-          {!isCompact && (
-            <Link href="/dashboard" className="min-w-0">
-              <p className="text-[16px] font-bold text-navy-deep leading-tight truncate">
-                LocMAUT
-              </p>
-              <p className="text-xs text-ink-muted truncate mt-0.5">
-                Purwakarta UMKM
-              </p>
-            </Link>
-          )}
+          <Link href="/dashboard" className="min-w-0">
+            <BrandLogo showText={!isCompact} size="sm" />
+          </Link>
           <button
             type="button"
             onClick={() => setCollapsed((c) => !c)}

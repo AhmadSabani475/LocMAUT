@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { createClient, isSupabaseConfigured } from '@/lib/supabase/server';
 import { SEED_ALTERNATIVES, SEED_CRITERIA } from '@/lib/maut/seed-data';
 import { LandingNavbar } from '@/components/landing/LandingNavbar';
+import { BrandLogo } from '@/components/brand/BrandLogo';
 
 export const dynamic = 'force-dynamic';
 
@@ -331,9 +332,7 @@ export default async function LandingPage() {
       {/* Minimal Footer */}
       <footer className="bg-white border-t border-outline py-6">
         <div className="max-w-6xl mx-auto px-5 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-ink-muted">
-          <p className="font-medium text-navy-deep">
-            LocMAUT Purwakarta — SPK Lokasi Cabang UMKM
-          </p>
+          <BrandLogo size="sm" subtitle="SPK Lokasi Cabang UMKM" />
           <p>Metode Multi-Attribute Utility Theory (MAUT)</p>
         </div>
       </footer>
